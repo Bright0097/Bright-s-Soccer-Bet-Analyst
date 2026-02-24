@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>EdgeAI Betting Analytics</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+    .card {
+      background: #1e293b;
+      padding: 20px;
+      margin: 20px auto;
+      border-radius: 10px;
+      width: 300px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.5);
+    }
+    button {
+      padding: 10px 15px;
+      border: none;
+      border-radius: 5px;
+      background: #22c55e;
+      color: black;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    input {
+      padding: 5px;
+      margin: 5px;
+      width: 80px;
+    }
+  </style>
+</head>
+<body>
+
+<h1>EdgeAI Betting Analytics</h1>
+<p style="color: #94a3b8;">Probability-Based Model (No Guaranteed Wins)</p>
+
+<div class="card">
+  <h2>⚽ Soccer Prediction</h2>
+  <p>Home Avg Goals:</p>
+  <input type="number" id="homeGoals" step="0.1" value="1.8">
+  <p>Away Avg Goals:</p>
+  <input type="number" id="awayGoals" step="0.1" value="1.2">
+  <br><br>
+  <button onclick="predictMatch()">Predict</button>
+  <p id="prediction"></p>
+</div>
+
+<div class="card">
+  <h2>🚀 Crash Game Simulator</h2>
+  <p>Current Multiplier:</p>
+  <h1 id="multiplier">1.00x</h1>
+  <button onclick="startCrash()">Start Round</button>
+</div>
+
+<div class="card">
+  <h2>💰 Bankroll Tracker</h2>
+  <p>Bankroll: R<span id="bankroll">100</span></p>
+  <button onclick="winBet()">Win +10</button>
+  <button onclick="loseBet()">Lose -10</button>
+</div>
+
+<script>
+  let bankroll = 100;
+
+  function predictMatch() {
+    let home = parseFloat(document.getElementById("homeGoals").value);
+    let away = parseFloat(document.getElementById("awayGoals").value);
+
+    let total = home + away;
+    let homeProb = ((home / total) * 100).toFixed(1);
+    let awayProb = ((away / total) * 100).toFixed(1);
+    let drawProb = (100 - homeProb - awayProb).toFixed(1);
+
+    document.getElementById("prediction").innerHTML =
+      "Home Win: " + homeProb + "%<br>" +
+      "Draw: " + drawProb + "%<br>" +
+      "Away Win: " + awayProb + "%";
+  }
+
+  function startCrash() {
+    let multiplier = (1 + Math.random() * 5).toFixed(2);
+    document.getElementById("multiplier").innerText = multiplier + "x";
+  }
+
+  function winBet() {
+    bankroll += 10;
+    document.getElementById("bankroll").innerText = bankroll;
+  }
+
+  function loseBet() {
+    bankroll -= 10;
+    document.getElementById("bankroll").innerText = bankroll;
+  }
+</script>
+
+</body>
+</html>
